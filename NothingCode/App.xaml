@@ -1,0 +1,64 @@
+﻿<Application x:Class="NothingCode.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BgDeep" Color="#0c0c0c"/>
+        <SolidColorBrush x:Key="BgSurface" Color="#121212"/>
+        <SolidColorBrush x:Key="BgCard" Color="#1a1b1e"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#2c2f36"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#1759ff"/>
+        <SolidColorBrush x:Key="AccentBlueSoft" Color="#18274d"/>
+        <SolidColorBrush x:Key="AccentBlueText" Color="#6eaaff"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#f5f7fa"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#9aa5b4"/>
+
+        <Style x:Key="DarkActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#1a1b1e"/>
+            <Setter Property="Foreground" Value="#f5f7fa"/>
+            <Setter Property="BorderBrush" Value="#2c2f36"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#24272e"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#1759ff"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#18274d"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryBlueButton" TargetType="Button" BasedOn="{StaticResource DarkActionButton}">
+            <Setter Property="Background" Value="#1759ff"/>
+            <Setter Property="BorderBrush" Value="#6eaaff"/>
+            <Setter Property="Foreground" Value="#ffffff"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2a6bff"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Application.Resources>
+</Application>

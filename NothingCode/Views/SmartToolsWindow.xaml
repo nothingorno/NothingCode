@@ -1,0 +1,95 @@
+﻿<Window x:Class="NothingCode.Views.SmartToolsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NothingCode — Smart Code Tools"
+        Width="540" Height="370"
+        MinWidth="460" MinHeight="330"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgDeep}"
+        Foreground="{StaticResource TextPrimary}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,14">
+            <Border Width="28" Height="28" CornerRadius="7" Background="#fcfdff" Margin="0,0,10,0">
+                <TextBlock Text="N" FontFamily="Montserrat, Segoe UI" FontWeight="Bold" FontSize="15"
+                           Foreground="#0c0d10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="Smart Code Tools" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="ANALYZER" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueText}"
+                       VerticalAlignment="Center" Margin="10,2,0,0"/>
+        </StackPanel>
+
+        <!-- Metric Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1" CornerRadius="9" Padding="12,8">
+                <StackPanel>
+                    <TextBlock Text="TOTAL LINES" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                    <TextBlock x:Name="TxtLines" Text="1 lines" FontSize="18" FontWeight="Bold" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="{StaticResource BgCard}" BorderBrush="{StaticResource BorderSubtle}"
+                    BorderThickness="1" CornerRadius="9" Padding="12,8">
+                <StackPanel>
+                    <TextBlock Text="WORDS / TOKENS" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                    <TextBlock x:Name="TxtWords" Text="0 words" FontSize="18" FontWeight="Bold" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" Background="{StaticResource AccentBlueSoft}" BorderBrush="{StaticResource AccentBlue}"
+                    BorderThickness="1" CornerRadius="9" Padding="12,8">
+                <StackPanel>
+                    <TextBlock Text="{}{ } BALANCE" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueText}"/>
+                    <TextBlock x:Name="TxtBraces" Text="+0" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentBlueText}" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Detailed Breakdown -->
+        <Border Grid.Row="2" Background="{StaticResource BgSurface}" BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1" CornerRadius="9" Padding="14,10" Margin="0,0,0,12">
+            <StackPanel x:Name="StatsDetailsPanel">
+                <TextBlock x:Name="TxtNonEmpty" FontFamily="Consolas" FontSize="13" Foreground="#dce3ee"/>
+                <TextBlock x:Name="TxtChars" FontFamily="Consolas" FontSize="13" Foreground="#dce3ee" Margin="0,4,0,0"/>
+                <TextBlock x:Name="TxtTodos" FontFamily="Consolas" FontSize="13" Foreground="#dce3ee" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Status Strip -->
+        <Border Grid.Row="3" Background="{StaticResource BgSurface}" BorderBrush="{StaticResource BorderSubtle}"
+                BorderThickness="1" CornerRadius="9" Padding="14,10" Margin="0,0,0,12">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="STATUS" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                <TextBlock x:Name="TxtStatus" Text="Ready to analyze or clean buffer." FontSize="13"
+                           Foreground="{StaticResource AccentBlueText}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Action Buttons -->
+        <DockPanel Grid.Row="4">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <Button Content="Scan Buffer" Style="{StaticResource PrimaryBlueButton}" Click="OnScanClick" Margin="0,0,8,0"/>
+                <Button Content="Trim Spaces" Style="{StaticResource DarkActionButton}" Click="OnTrimClick" Margin="0,0,8,0"/>
+                <Button Content="Tabs → 4 Spaces" Style="{StaticResource DarkActionButton}" Click="OnTabsToSpacesClick"/>
+            </StackPanel>
+            <Button Content="Close" Style="{StaticResource DarkActionButton}" DockPanel.Dock="Right" HorizontalAlignment="Right" Click="OnCloseClick"/>
+        </DockPanel>
+    </Grid>
+</Window>
